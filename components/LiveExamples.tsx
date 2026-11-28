@@ -18,7 +18,7 @@ export default function LiveExamples() {
   const all = [...row1, ...row2];
 
   return (
-    <section className="overflow-hidden py-16 md:py-24">
+    <section className="overflow-x-clip overflow-y-visible py-16 md:py-24">
       <div className="mx-auto mb-10 max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <SectionHeading title={t("sections.liveExamples")} subtitle={t("sections.liveExamplesSub")} />
@@ -75,7 +75,7 @@ function MarqueeRow({
   const doubled = [...designs, ...designs];
   return (
     <div
-      className="group relative"
+      className="group relative overflow-hidden"
       style={{
         maskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",
         WebkitMaskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",

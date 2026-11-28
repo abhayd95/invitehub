@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { CATEGORIES } from "@/data/categories";
 import { getTrendingDesigns } from "@/data/designs";
 import { useLanguage } from "@/context/LanguageContext";
+import { usePreview } from "@/context/PreviewContext";
 import { SITE_CONFIG, dualStartingLabel, formatPrice, getPlan } from "@/lib/config";
 import CategoryCard from "@/components/CategoryCard";
 import SectionHeading from "@/components/SectionHeading";
@@ -12,7 +13,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import HeroInviteStack from "@/components/HeroInviteStack";
 import TrendingCarousel from "@/components/TrendingCarousel";
 import LiveExamples from "@/components/LiveExamples";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Play } from "lucide-react";
 
 const TESTIMONIALS = [
   {
@@ -37,7 +38,9 @@ const TESTIMONIALS = [
 
 export default function HomePage() {
   const { t, locale } = useLanguage();
+  const { openPreview } = usePreview();
   const trending = getTrendingDesigns(10);
+  const demoDesign = trending[0];
   const reduce = useReducedMotion();
 
   return (
@@ -73,16 +76,37 @@ export default function HomePage() {
             </h1>
             <p className="mt-4 max-w-xl text-sm text-gold-light/80 sm:mt-5 sm:text-base md:text-lg">{t("hero.subtitle")}</p>
             <p className="mt-2 text-sm font-medium text-gold/90">{dualStartingLabel(locale)}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
-              <Link href="/designs" className="btn-gold rounded-full px-7 py-3.5 text-center text-sm sm:w-auto md:text-base">
-                {t("hero.browse")}
+
+            {/* MyPatrika-style free preview CTAs */}
+            <div className="mt-6 max-w-md sm:mt-8">
+              {demoDesign && (
+                <p className="mb-3 font-heading text-sm text-white/90 sm:text-base">
+                  {locale === "hi" ? demoDesign.titleHi : demoDesign.title}{" "}
+                  <span className="text-white/55">{t("hero.designLine")}</span>
+                </p>
+              )}
+              <Link href="/create-preview" className="btn-free-preview">
+                {t("hero.createPreview")}
               </Link>
-              <Link
-                href="/request-invite"
-                className="rounded-full border-2 border-gold/60 px-7 py-3.5 text-center text-sm font-semibold text-gold-light transition-colors hover:bg-gold/10 sm:w-auto md:text-base"
+              <button
+                type="button"
+                onClick={() => demoDesign && openPreview(demoDesign, trending)}
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-[0.9rem] border border-white/35 bg-transparent px-5 py-3 text-sm font-semibold text-gold-light transition hover:bg-white/10"
               >
-                {t("hero.request")}
-              </Link>
+                <Play className="h-4 w-4 fill-current" />
+                {t("hero.seeDemo")}
+              </button>
+              <p className="mt-3 text-center text-xs text-gold-light/70 sm:text-left">
+                {t("hero.previewTagline")}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-gold-light/55">
+                <Link href="/designs" className="underline-offset-2 hover:text-gold hover:underline">
+                  {t("hero.browse")}
+                </Link>
+                <Link href="/request-invite" className="underline-offset-2 hover:text-gold hover:underline">
+                  {t("hero.request")}
+                </Link>
+              </div>
             </div>
           </div>
           <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none lg:justify-self-end">
@@ -134,7 +158,7 @@ export default function HomePage() {
       </section>
 
       {/* Trending */}
-      <section id="trending" className="bg-maroon/[0.03] py-16 dark:bg-gold/[0.03] md:py-24">
+      <section id="trending" className="overflow-x-clip bg-maroon/[0.03] py-16 dark:bg-gold/[0.03] md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <SectionHeading

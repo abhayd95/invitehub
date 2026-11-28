@@ -1,0 +1,236 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
+import { getTrendingDesigns, type Design } from "@/data/designs";
+import { useLanguage } from "@/context/LanguageContext";
+import { usePreview } from "@/context/PreviewContext";
+import InviteThumb from "@/components/InviteThumb";
+import { formatPrice, getStartingPrice } from "@/lib/config";
+
+/**
+ * MyPatrika-inspired free preview builder — pick design, type names, open live preview.
+ */
+export default function FreePreviewPageClient() {
+  const { t, locale } = useLanguage();
+  const { openPreview } = usePreview();
+  const designs = useMemo(() => getTrendingDesigns(12), []);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [design, setDesign] = useState<Design>(() => designs[0]!);
+  const [nameA, setNameA] = useState("");
+  const [nameB, setNameB] = useState("");
+  const [fullTitle, setFullTitle] = useState("");
+  const [city, setCity] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [venue, setVenue] = useState("");
+  const [address, setAddress] = useState("");
+
+  const title = locale === "hi" ? design.titleHi : design.title;
+  const price = formatPrice(getStartingPrice("website"), locale);
+
+  const composedNames =
+    fullTitle.trim() ||
+    [nameA.trim(), nameB.trim()].filter(Boolean).join(locale === "hi" ? " और " : " & ") ||
+    (locale === "hi" ? design.titleHi : design.title);
+
+  function launchPreview() {
+    // PreviewModal seeds from template; user can refine in Live editor.
+    // Stash draft on the design object via session for editor seed — open modal first.
+    try {
+      sessionStorage.setItem(
+        "invitehub-free-preview-draft",
+        JSON.stringify({
+          designId: design.id,
+          names: composedNames,
+          city,
+          date,
+          time,
+          venue,
+          address,
+        })
+      );
+    } catch {
+      /* ignore */
+    }
+    openPreview(design, designs);
+  }
+
+  return (
+    <div className="min-h-svh bg-[#f9f3e7] text-[#3b2418]">
+      <div className="mx-auto max-w-lg px-4 pb-28 pt-6 sm:px-6">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#e6dcc8] bg-white/80 p-3 shadow-sm">
+          <div className="h-14 w-11 overflow-hidden rounded-lg border border-[#e6dcc8] bg-[#f3eee6]">
+            <InviteThumb design={design} className="h-full w-full rounded-none" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#8a6f5a]">
+              {t("createPreview.yourDesign")}
+            </p>
+            <p className="truncate font-heading text-sm font-semibold">
+              {title} · {price}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 grid grid-cols-3 gap-1.5" aria-hidden>
+          {[1, 2, 3].map((n) => (
+            <div
+              key={n}
+              className={`h-1.5 rounded-full ${step >= n ? "bg-maroon" : "bg-[#e0d5c4]"}`}
+            />
+          ))}
+        </div>
+
+        <h1 className="font-heading mt-6 text-3xl font-semibold tracking-tight text-maroon-deep">
+          {step === 1 ? t("createPreview.stepNames") : step === 2 ? t("createPreview.stepEvent") : t("createPreview.stepPreview")}
+        </h1>
+        <p className="mt-2 text-sm text-[#6b5a4e]">{t("createPreview.subtitle")}</p>
+
+        {step === 1 && (
+          <div className="mt-6 space-y-5">
+            <fieldset>
+              <legend className="mb-3 text-sm font-semibold">{t("createPreview.pickDesign")}</legend>
+              <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+                {designs.map((d) => {
+                  const active = d.id === design.id;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => setDesign(d)}
+                      className={`w-[88px] shrink-0 overflow-hidden rounded-xl border-2 transition ${
+                        active ? "border-maroon shadow-md" : "border-transparent opacity-80"
+                      }`}
+                      aria-pressed={active}
+                      aria-label={locale === "hi" ? d.titleHi : d.title}
+                    >
+                      <InviteThumb design={d} className="rounded-lg" />
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            <Field label={`${t("createPreview.groom")} *`} value={nameA} onChange={setNameA} placeholder="Abhay" />
+            <Field label={t("createPreview.partner")} value={nameB} onChange={setNameB} placeholder="Meera" />
+            <Field
+              label={t("createPreview.orTitle")}
+              value={fullTitle}
+              onChange={setFullTitle}
+              placeholder={locale === "hi" ? "रिया का जन्मदिन" : "Riya's 1st Birthday"}
+            />
+            <Field label={`${t("createPreview.city")} *`} value={city} onChange={setCity} placeholder="Mumbai" />
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="mt-6 space-y-5">
+            <Field label={`${t("createPreview.date")} *`} value={date} onChange={setDate} placeholder="31 December 2026" />
+            <Field label={t("createPreview.time")} value={time} onChange={setTime} placeholder="7:00 PM" />
+            <Field label={`${t("createPreview.venue")} *`} value={venue} onChange={setVenue} placeholder="Shubh Mangal Karyalay" />
+            <Field
+              label={t("createPreview.address")}
+              value={address}
+              onChange={setAddress}
+              placeholder="Station Road, Dadar West"
+            />
+          </div>
+        )}
+
+        {step === 3 && (
+          <div className="mt-6 space-y-4 rounded-2xl border border-[#e6dcc8] bg-white p-5 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#8a6f5a]">
+              {t("createPreview.liveHint")}
+            </p>
+            <p className="font-heading text-2xl font-semibold text-maroon-deep">{composedNames}</p>
+            <p className="text-sm text-[#6b5a4e]">
+              {[date, time].filter(Boolean).join(" · ") || "—"}
+            </p>
+            <p className="text-sm text-[#6b5a4e]">
+              {[venue, address, city].filter(Boolean).join(", ") || "—"}
+            </p>
+            <p className="text-sm font-medium text-maroon">{title}</p>
+            <button type="button" onClick={launchPreview} className="btn-free-preview mt-2">
+              {t("createPreview.preview")}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Sticky bottom bar — Preview + Next */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e6dcc8] bg-[#f9f3e7]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+        <div className="mx-auto flex max-w-lg items-center gap-2 px-4 py-3">
+          {step > 1 ? (
+            <button
+              type="button"
+              onClick={() => setStep((s) => (s === 3 ? 2 : 1))}
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#d9cdb8] bg-white text-maroon"
+              aria-label={t("createPreview.back")}
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+          ) : (
+            <Link
+              href="/"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#d9cdb8] bg-white text-maroon"
+              aria-label={t("createPreview.back")}
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </Link>
+          )}
+
+          <button
+            type="button"
+            onClick={launchPreview}
+            className="h-12 shrink-0 rounded-xl border border-[#c9a86a] bg-white px-4 text-sm font-semibold text-maroon"
+          >
+            {t("createPreview.preview")}
+          </button>
+
+          {step < 3 ? (
+            <button
+              type="button"
+              onClick={() => setStep((s) => (s === 1 ? 2 : 3))}
+              className="h-12 flex-1 rounded-xl bg-maroon text-sm font-semibold text-white shadow-md"
+            >
+              {t("createPreview.next")}
+            </button>
+          ) : (
+            <Link
+              href={`/request-invite?design=${design.id}&type=website`}
+              className="flex h-12 flex-1 items-center justify-center rounded-xl bg-maroon text-sm font-semibold text-white shadow-md"
+            >
+              {t("createPreview.request")}
+            </Link>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-sm font-semibold text-[#3b2418]">{label}</span>
+      <input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full rounded-xl border border-[#ddd2c0] bg-white px-4 py-3 text-base text-[#3b2418] outline-none transition placeholder:text-[#b5a698] focus:border-maroon/50 focus:ring-2 focus:ring-maroon/15"
+      />
+    </label>
+  );
+}

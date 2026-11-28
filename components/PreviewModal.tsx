@@ -49,7 +49,35 @@ export default function PreviewModal() {
   const seedEditor = useMemo(() => {
     if (!design) return null;
     const defaults = templateToEditor(getInviteTemplate(design.category), locale);
-    return applyDynamicSampleDates(defaults, design.category, locale);
+    let seeded = applyDynamicSampleDates(defaults, design.category, locale);
+    try {
+      const raw = sessionStorage.getItem("invitehub-free-preview-draft");
+      if (raw) {
+        const draft = JSON.parse(raw) as {
+          designId?: string;
+          names?: string;
+          date?: string;
+          time?: string;
+          venue?: string;
+          address?: string;
+          city?: string;
+        };
+        if (draft.designId === design.id) {
+          seeded = {
+            ...seeded,
+            names: draft.names?.trim() || seeded.names,
+            dateLabel: draft.date?.trim() || seeded.dateLabel,
+            timeLabel: draft.time?.trim() || seeded.timeLabel,
+            venue: draft.venue?.trim() || seeded.venue,
+            address:
+              [draft.address, draft.city].filter(Boolean).join(", ").trim() || seeded.address,
+          };
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+    return seeded;
   }, [design, locale]);
 
   const [editor, setEditor] = useState<InviteEditorData | null>(null);
