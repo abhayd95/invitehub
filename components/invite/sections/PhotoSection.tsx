@@ -19,22 +19,21 @@ export default function PhotoSection({
   const [src, setSrc] = useState(fallback || "");
   const [failed, setFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const florals = getTemplateAsset(category, "florals") || getTemplateAsset("_shared", "florals");
 
   const display = src && !failed ? src : "";
 
   return (
     <div className="mx-auto w-full max-w-[280px] text-center">
       <div
-        className="relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-2xl border"
-        style={{ borderColor: `${accent}44`, background: `${accent}18` }}
+        className="relative mx-auto aspect-[3/4] w-full overflow-hidden rounded-2xl border shadow-sm"
+        style={{ borderColor: `${accent}55`, background: `${accent}14` }}
       >
         {display ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={display}
             alt={hi ? "क्षण" : "A moment"}
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-center"
             onError={() => setFailed(true)}
           />
         ) : (
@@ -45,15 +44,15 @@ export default function PhotoSection({
             <span>{hi ? "फ़ोटो जोड़ें" : "Add a photo"}</span>
           </div>
         )}
-        {florals && display && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={florals}
-            alt=""
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] w-full object-cover object-bottom opacity-95"
-            onError={(e) => {
-              (e.target as HTMLImageElement).style.display = "none";
+
+        {/* Thin frame + soft edge only — no stacked floral overlay */}
+        {display && (
+          <div
+            className="pointer-events-none absolute inset-0 rounded-2xl"
+            style={{
+              boxShadow: `inset 0 0 0 2px ${accent}40, inset 0 0 36px ${accent}22`,
             }}
+            aria-hidden
           />
         )}
       </div>

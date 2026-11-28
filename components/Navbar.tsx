@@ -15,7 +15,7 @@ import { CategoryIcon } from "@/lib/icons";
 import { SITE_CONFIG } from "@/lib/config";
 import { buildWhatsAppUrl, generalEnquiryMessage } from "@/lib/whatsapp";
 
-type OpenMenu = "categories" | "more" | null;
+type OpenMenu = "nav-categories" | "more" | null;
 
 export default function Navbar() {
   const { t, locale } = useLanguage();
@@ -83,9 +83,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        overlay ? "bg-transparent" : "glass-nav shadow-md backdrop-blur-xl"
-      }`}
+      className={`fixed inset-x-0 top-0 pt-[env(safe-area-inset-top)] transition-all duration-300 ${
+        drawerOpen ? "z-[70]" : "z-50"
+      } ${overlay ? "bg-transparent" : "glass-nav shadow-md backdrop-blur-xl"}`}
     >
       <nav className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-6" aria-label="Main">
         <div
@@ -105,7 +105,7 @@ export default function Navbar() {
             ))}
 
             <NavDropdown
-              id="categories"
+              id="nav-categories"
               openMenu={openMenu}
               setOpenMenu={setOpenMenu}
               label={t("nav.categories")}
@@ -187,7 +187,7 @@ export default function Navbar() {
       </nav>
 
       {drawerOpen && (
-        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[var(--card-border)] bg-[var(--background)] pb-24 xl:hidden">
+        <div className="max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto border-t border-[var(--card-border)] bg-[var(--background)] pb-[calc(6rem+env(safe-area-inset-bottom))] xl:hidden">
           <div className="space-y-1 px-4 py-4">
             <SearchBar variant="full" onNavigate={() => setDrawerOpen(false)} className="mb-4" />
             {primaryLinks.map((l) => (

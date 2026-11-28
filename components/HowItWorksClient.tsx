@@ -23,8 +23,8 @@ export default function HowItWorksClient() {
       <div className="mx-auto max-w-3xl space-y-8">
         {steps.map((step, i) => (
           <ScrollReveal key={step.n} delay={i * 120}>
-            <div className="surface-card flex gap-5 rounded-2xl p-6 md:p-8">
-              <span className="font-heading text-4xl text-gold/50">{step.n}</span>
+            <div className="surface-card flex items-start gap-3 rounded-2xl p-5 sm:gap-5 sm:p-6 md:p-8">
+              <span className="font-heading shrink-0 text-3xl text-gold/50 sm:text-4xl">{step.n}</span>
               <div>
                 <h2 className="font-heading text-xl font-semibold md:text-2xl">{step.title}</h2>
                 <p className="mt-2 text-[var(--muted)]">{step.desc}</p>

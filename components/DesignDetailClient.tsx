@@ -10,7 +10,7 @@ import SectionHeading from "@/components/SectionHeading";
 import ScrollReveal from "@/components/ScrollReveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { useLanguage } from "@/context/LanguageContext";
-import { dualStartingLabel, fromPriceChip, SITE_CONFIG, type InviteType } from "@/lib/config";
+import { dualStartingLabel, fromPriceChip, getPublicSiteUrl, type InviteType } from "@/lib/config";
 import { usePreview } from "@/context/PreviewContext";
 import { getInviteTemplate, templateToEditor, type InviteEditorData } from "@/data/inviteTemplates";
 import { applyDynamicSampleDates } from "@/lib/invite-data";
@@ -58,7 +58,7 @@ export default function DesignDetailClient({
 
   const orderMsg = designEnquiryMessage(locale, design, { type: inviteType });
   const shareMsg = shareInviteMessage(locale, design, undefined, inviteType);
-  const pageUrl = `${SITE_CONFIG.siteUrl}/design/${design.id}`;
+  const pageUrl = `${getPublicSiteUrl()}/design/${design.id}`;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
@@ -151,7 +151,7 @@ export default function DesignDetailClient({
               ))}
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap [&>*]:w-full sm:[&>*]:w-auto">
               <button
                 type="button"
                 className="rounded-full border border-[var(--card-border)] px-6 py-3.5 text-sm font-semibold hover:border-gold"
@@ -160,7 +160,7 @@ export default function DesignDetailClient({
                 See as website
               </button>
               <Link
-                href={`/customize?design=${design.id}`}
+                href={`/request-invite?design=${design.id}&type=${inviteType}`}
                 className="btn-maroon rounded-full px-6 py-3.5 text-center text-sm"
                 onClick={(e) => crackerBurst(e.clientX, e.clientY)}
               >
@@ -228,7 +228,7 @@ export default function DesignDetailClient({
           </Link>
         </div>
         <div className="grid grid-cols-1 items-stretch justify-items-center gap-8 lg:grid-cols-[280px_1fr]">
-          <div className="flex h-[min(70vh,560px)] w-[280px] flex-col overflow-hidden rounded-[2rem] border-[10px] border-zinc-900 bg-zinc-900 shadow-xl">
+          <div className="flex h-[min(68vh,560px)] w-full max-w-[280px] flex-col overflow-hidden rounded-[2rem] border-[8px] border-zinc-900 bg-zinc-900 shadow-xl sm:border-[10px]">
             <div className="mx-auto mt-2 mb-1 h-1.5 w-16 shrink-0 rounded-full bg-zinc-700" aria-hidden />
             <div className="min-h-0 flex-1 overflow-hidden rounded-[1.2rem] bg-white">
               {inviteType === "video" ? (

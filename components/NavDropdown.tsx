@@ -10,7 +10,7 @@ import {
 } from "react";
 import { ChevronDown } from "lucide-react";
 
-type OpenMenu = "categories" | "more" | null;
+type OpenMenu = "nav-categories" | "more" | null;
 
 interface NavDropdownProps {
   id: Exclude<OpenMenu, null>;
@@ -199,7 +199,7 @@ export default function NavDropdown({
         className={`absolute top-full z-[60] mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-[var(--card-border)] bg-[var(--card)] py-2 shadow-2xl transition-all duration-150 ${
           align === "right" ? "right-0" : "left-0"
         } ${open ? "pointer-events-auto visible scale-100 opacity-100" : "pointer-events-none invisible scale-95 opacity-0"}`}
-        style={{ minWidth: id === "categories" ? "20rem" : "11rem" }}
+        style={{ minWidth: id === "nav-categories" ? "20rem" : "11rem" }}
       >
         {children}
       </div>

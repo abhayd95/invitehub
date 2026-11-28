@@ -23,7 +23,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <>
       <Navbar />
-      <main className={`flex-1 pb-20 md:pb-0 ${isHome ? "" : "pt-16 md:pt-[4.25rem]"}`}>
+      <main
+        className={`flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0 ${
+          isHome
+            ? ""
+            : "pt-[calc(4rem+env(safe-area-inset-top))] md:pt-[calc(4.25rem+env(safe-area-inset-top))]"
+        }`}
+      >
         {children}
       </main>
       <Footer />

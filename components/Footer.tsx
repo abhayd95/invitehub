@@ -18,7 +18,7 @@ export default function Footer() {
   const tagline = locale === "hi" ? SITE_CONFIG.taglineHi : SITE_CONFIG.tagline;
 
   return (
-    <footer className="mt-auto border-t border-gold/20 bg-maroon-deep pb-28 text-gold-light md:pb-20">
+    <footer className="mt-auto border-t border-gold/20 bg-maroon-deep pb-36 text-gold-light md:pb-28">
       <div className="ornament-divider mx-auto max-w-7xl" aria-hidden />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -51,41 +51,26 @@ export default function Footer() {
               {t("footer.quickLinks")}
             </h3>
             <ul className="space-y-2 text-sm text-gold-light/80">
-              <li>
-                <Link href="/" className="transition-colors hover:text-gold">
-                  {t("nav.home")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/designs" className="transition-colors hover:text-gold">
-                  {t("nav.allDesigns")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/trending" className="transition-colors hover:text-gold">
-                  {t("nav.trending")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="transition-colors hover:text-gold">
-                  {t("nav.pricing")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/how-it-works" className="transition-colors hover:text-gold">
-                  {t("nav.howItWorks")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="transition-colors hover:text-gold">
-                  {t("nav.about")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/request-invite" className="transition-colors hover:text-gold">
-                  {t("nav.requestInvite")}
-                </Link>
-              </li>
+              {(
+                [
+                  ["/", "nav.home"],
+                  ["/designs", "nav.allDesigns"],
+                  ["/trending", "nav.trending"],
+                  ["/pricing", "nav.pricing"],
+                  ["/how-it-works", "nav.howItWorks"],
+                  ["/about", "nav.about"],
+                  ["/request-invite", "nav.requestInvite"],
+                ] as const
+              ).map(([href, key]) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-block transition-colors hover:text-gold focus-visible:text-gold"
+                  >
+                    {t(key)}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -94,12 +79,12 @@ export default function Footer() {
             <h3 className="font-heading mb-4 text-sm font-semibold text-gold">
               {t("footer.categories")}
             </h3>
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-gold-light/80">
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-gold-light/80 [&>li]:min-w-0">
               {CATEGORIES.map((c) => (
                 <li key={c.slug}>
                   <Link
                     href={`/category/${c.slug}`}
-                    className="transition-colors hover:text-gold"
+                    className="block break-words transition-colors hover:text-gold"
                   >
                     {locale === "hi" ? c.nameHi : c.name}
                   </Link>
@@ -114,26 +99,23 @@ export default function Footer() {
               {t("footer.helpLegal")}
             </h3>
             <ul className="space-y-2 text-sm text-gold-light/80">
-              <li>
-                <Link href="/faq" className="transition-colors hover:text-gold">
-                  {t("footer.faq")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="transition-colors hover:text-gold">
-                  {t("footer.contact")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="transition-colors hover:text-gold">
-                  {t("footer.privacy")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="transition-colors hover:text-gold">
-                  {t("footer.terms")}
-                </Link>
-              </li>
+              {(
+                [
+                  ["/faq", "footer.faq"],
+                  ["/contact", "footer.contact"],
+                  ["/privacy", "footer.privacy"],
+                  ["/terms", "footer.terms"],
+                ] as const
+              ).map(([href, key]) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-block transition-colors hover:text-gold focus-visible:text-gold"
+                  >
+                    {t(key)}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

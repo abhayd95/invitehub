@@ -50,6 +50,8 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -57,6 +59,22 @@ body {
   color: var(--foreground);
   font-family: var(--font-body), system-ui, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-wrap: break-word;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+/* 16px stops iOS from zooming the page when a field is focused */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 h1,
@@ -332,8 +350,9 @@ h4 {
   animation: invite-eq 0.45s ease-in-out infinite alternate;
 }
 
-/* Prevent accidental horizontal scroll */
+/* Prevent accidental horizontal scroll on small screens */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }

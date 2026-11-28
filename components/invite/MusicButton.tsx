@@ -7,9 +7,12 @@ import { inviteAudio } from "@/lib/audioManager";
 export default function MusicButton({
   src,
   enabled,
+  lifted = false,
 }: {
   src?: string;
   enabled: boolean;
+  /** Sit above a bottom action dock on phones */
+  lifted?: boolean;
 }) {
   const [, tick] = useState(0);
   const [show, setShow] = useState(true);
@@ -36,7 +39,9 @@ export default function MusicButton({
   return (
     <button
       type="button"
-      className="absolute bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-3 py-2 text-white shadow-lg backdrop-blur-md"
+      className={`absolute right-3 z-40 flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-3 py-2 text-white shadow-lg backdrop-blur-md ${
+        lifted ? "bottom-[calc(5.75rem+env(safe-area-inset-bottom))]" : "bottom-4"
+      }`}
       aria-label={playing ? "Pause music" : "Play music"}
       onClick={(e) => {
         e.stopPropagation();

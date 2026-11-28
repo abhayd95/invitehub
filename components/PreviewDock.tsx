@@ -98,7 +98,7 @@ export default function PreviewDock({
             toBusiness
             label={t("common.orderOnWhatsApp")}
             ariaLabel={t("common.orderOnWhatsApp")}
-            className="!gap-1 !px-2.5 !py-2 text-[11px] sm:!px-3 sm:text-xs"
+            className="min-w-0 max-w-[11rem] !gap-1 !px-2.5 !py-2 text-[11px] sm:max-w-none sm:!px-3 sm:text-xs [&>span]:truncate"
             onOpen={(el) => burstOnElement(el)}
           />
           <Link
@@ -126,7 +126,7 @@ export default function PreviewDock({
             >
               <Link
                 role="menuitem"
-                href={`/customize?design=${design.id}&type=${inviteType}`}
+                href={`/request-invite?design=${design.id}&type=${inviteType}`}
                 className="block px-4 py-2.5 hover:bg-white/10"
                 onClick={(e) => crackerBurst(e.clientX, e.clientY)}
               >

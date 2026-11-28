@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/components/ComingSoon";
+import { SITE_CONFIG } from "@/lib/config";
+import RequestInvitePageClient from "@/components/RequestInvitePageClient";
 
 export const metadata: Metadata = {
   title: "Request Invite",
-  description: "Request a custom digital invitation from InviteHub.",
+  description: `Request a custom digital invitation from ${SITE_CONFIG.name}. Share your event details on WhatsApp.`,
 };
 
 export default function RequestInvitePage() {
-  return <ComingSoon title="Request Invite" />;
+  return <RequestInvitePageClient />;
 }

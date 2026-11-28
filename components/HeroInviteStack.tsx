@@ -196,7 +196,7 @@ export default function HeroInviteStack() {
   return (
     <div
       ref={wrapRef}
-      className="relative mx-auto aspect-[5/4] w-full max-w-[300px] sm:max-w-md lg:max-w-lg"
+      className="relative mx-auto aspect-[5/4] w-full max-w-[220px] min-[380px]:max-w-[260px] sm:max-w-md lg:max-w-lg"
       style={{ perspective: 1200 }}
     >
       {phase !== "idle" && phase !== "waiting" && !dealt.every(Boolean) && (

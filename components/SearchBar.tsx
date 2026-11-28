@@ -99,7 +99,7 @@ export default function SearchBar({
       {open && (results.length > 0 || categoryHits.length > 0) && (
         <ul
           id={`search-suggestions-${variant}`}
-          className="absolute z-50 mt-2 max-h-80 w-full min-w-[260px] overflow-auto rounded-xl surface-card py-2 shadow-xl"
+          className="absolute right-0 z-50 mt-2 max-h-80 w-[min(100vw-1.5rem,20rem)] overflow-auto rounded-xl surface-card py-2 shadow-xl"
         >
           {categoryHits.map((c) => (
             <li key={`cat-${c.slug}`}>

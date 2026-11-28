@@ -1,6 +1,7 @@
 import en from "@/locales/en.json";
 import hi from "@/locales/hi.json";
 
+/** Locale codes supported by InviteHub copy */
 export type Locale = "en" | "hi";
 
 export const LOCALES: Locale[] = ["en", "hi"];

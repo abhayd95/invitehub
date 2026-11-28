@@ -7,6 +7,7 @@ import {
   SITE_CONFIG,
   formatPrice,
   getPlan,
+  getPublicSiteUrl,
   getStartingPrice,
   startingPriceLabel,
   typeLabel,
@@ -56,12 +57,12 @@ function t(locale: Locale, key: string): string {
 
 function designPath(id: string, type?: InviteType): string {
   const q = type ? `?type=${type}` : "";
-  return `${SITE_CONFIG.siteUrl}/design/${id}/${q}`;
+  return `${getPublicSiteUrl()}/design/${id}${q}`;
 }
 
 function previewPath(id: string, type?: InviteType): string {
   const q = type ? `?type=${type}` : "";
-  return `${SITE_CONFIG.siteUrl}/preview/${id}/${q}`;
+  return `${getPublicSiteUrl()}/preview/${id}${q}`;
 }
 
 function categoryLabel(design: Design, locale: Locale): string {
@@ -177,6 +178,61 @@ export function contactMessage(locale: Locale, name?: string, subject?: string):
       ? fill(t(locale, "wa.contactSubjectLine"), { subject: subject.trim() })
       : "",
   }).replace(/\n{3,}/g, "\n\n");
+}
+
+/** Request-invite form → WhatsApp body */
+export function requestInviteMessage(
+  locale: Locale,
+  data: {
+    name: string;
+    phone: string;
+    email?: string;
+    type: InviteType;
+    plan?: PlanKey | "";
+    category?: string;
+    designId?: string;
+    designTitle?: string;
+    names?: string;
+    date?: string;
+    time?: string;
+    venue?: string;
+    city?: string;
+    message?: string;
+    combo?: boolean;
+  }
+): string {
+  const lines = [
+    locale === "hi" ? "नमस्ते InviteHub! 👋" : "Hello InviteHub! 👋",
+    "",
+    locale === "hi" ? "मुझे डिजिटल इनवाइट का अनुरोध है।" : "I'd like to request a digital invite.",
+    "",
+    `${locale === "hi" ? "👤 नाम" : "👤 Name"}: ${data.name}`,
+    `${locale === "hi" ? "📱 व्हाट्सऐप" : "📱 WhatsApp"}: ${data.phone}`,
+  ];
+  if (data.email?.trim()) lines.push(`✉️ Email: ${data.email.trim()}`);
+  lines.push(`${locale === "hi" ? "📱 प्रकार" : "📱 Type"}: ${typeLabel(data.type, locale)}`);
+  if (data.plan) {
+    const plan = getPlan(data.type, data.plan);
+    lines.push(
+      `${locale === "hi" ? "📦 प्लान" : "📦 Plan"}: ${locale === "hi" ? plan.nameHi : plan.name} (${formatPrice(plan.price, locale)})`
+    );
+  }
+  if (data.combo) lines.push(locale === "hi" ? "🎁 कॉम्बो: वेबसाइट + वीडियो" : "🎁 Combo: Website + Video");
+  if (data.designTitle || data.designId) {
+    lines.push(
+      `${locale === "hi" ? "🎨 डिज़ाइन" : "🎨 Design"}: ${data.designTitle || data.designId}${data.designId ? ` (${data.designId})` : ""}`
+    );
+  }
+  if (data.category) lines.push(`${locale === "hi" ? "📂 अवसर" : "📂 Occasion"}: ${data.category}`);
+  if (data.names?.trim()) lines.push(`${t(locale, "wa.labelNames")} ${data.names.trim()}`);
+  if (data.date?.trim()) lines.push(`${t(locale, "wa.labelDate")} ${data.date.trim()}`);
+  if (data.time?.trim()) lines.push(`${t(locale, "wa.labelTime")} ${data.time.trim()}`);
+  if (data.venue?.trim()) lines.push(`${t(locale, "wa.labelVenue")} ${data.venue.trim()}`);
+  if (data.city?.trim()) lines.push(`${t(locale, "wa.labelCity")} ${data.city.trim()}`);
+  if (data.message?.trim()) lines.push(`${t(locale, "wa.labelMessage")} ${data.message.trim()}`);
+  lines.push("");
+  lines.push(locale === "hi" ? "कृपया अगले कदम बताएँ। धन्यवाद!" : "Please share the next steps. Thank you!");
+  return truncateMessage(lines.join("\n"));
 }
 
 /** Expose starting price for tests / docs */

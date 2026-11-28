@@ -74,11 +74,11 @@ export default function PreviewPageClient({ design }: { design: Design }) {
   const backdrop = `radial-gradient(ellipse at 50% 20%, ${theme.accentColor}55, transparent 55%), linear-gradient(160deg, ${theme.gradientFrom}, ${theme.gradientVia ?? theme.gradientFrom}, ${theme.gradientTo})`;
 
   return (
-    <div className="relative min-h-svh overflow-x-hidden" style={{ background: backdrop }}>
+    <div className="relative h-[100dvh] overflow-hidden" style={{ background: backdrop }}>
       <div className="pointer-events-none absolute inset-0 scale-110 opacity-60 blur-3xl" style={{ background: backdrop }} aria-hidden />
 
-      <div className="relative mx-auto flex min-h-svh max-w-6xl flex-col items-center md:px-6 md:py-6">
-        <div className="mb-3 flex w-full max-w-[480px] items-center justify-between gap-2 px-3 md:px-0">
+      <div className="relative mx-auto flex h-full max-w-6xl flex-col md:px-6 md:py-6">
+        <div className="flex w-full shrink-0 items-center justify-between gap-2 px-3 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] md:mx-auto md:mb-3 md:max-w-[480px] md:px-0 md:pt-0">
           <div className="flex rounded-full border border-white/20 bg-black/40 p-0.5 backdrop-blur">
             {(["website", "video"] as const).map((key) => (
               <button
@@ -103,10 +103,9 @@ export default function PreviewPageClient({ design }: { design: Design }) {
         </div>
 
         <div
-          className={`relative w-full overflow-hidden shadow-2xl md:rounded-[2rem] md:border md:border-white/10 ${
-            desktopLayout && inviteType === "website" ? "max-w-4xl" : "max-w-[480px]"
+          className={`relative min-h-0 w-full flex-1 overflow-hidden shadow-2xl md:mx-auto md:h-[min(860px,calc(100dvh-8rem))] md:flex-none md:rounded-[2rem] md:border md:border-white/10 ${
+            desktopLayout && inviteType === "website" ? "md:max-w-4xl" : "md:max-w-[480px]"
           }`}
-          style={{ height: "100svh", maxHeight: "100svh" }}
         >
           {inviteType === "website" && !desktopLayout && (
             <div

@@ -17,12 +17,12 @@ export const SITE_CONFIG = {
   instagramUsername: "invitehubbb",
   instagramLink: "https://instagram.com/invitehubbb",
   /**
-   * Public site URL used in WhatsApp messages.
-   * TODO: Replace with your real domain after deploy (e.g. https://invitehub.vercel.app).
+   * Public site URL used in WhatsApp / share messages.
+   * Prefer NEXT_PUBLIC_SITE_URL in production; getPublicSiteUrl() also uses window.origin.
    */
-  siteUrl: "https://YOUR-DOMAIN.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3002",
   /** @deprecated Prefer siteUrl — kept for metadata compatibility */
-  url: "https://YOUR-DOMAIN.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3002",
   /** Credit line in footer */
   developer: {
     name: "Subhay Web Solution",
@@ -212,6 +212,14 @@ export type PlanKey = "basic" | "standard" | "premium";
 /** @deprecated Use PlanKey + InviteType */
 export type PlanId = PlanKey;
 
+/** Runtime public origin for share/copy links (avoids YOUR-DOMAIN placeholders). */
+export function getPublicSiteUrl(): string {
+  if (typeof window !== "undefined" && window.location?.origin) {
+    return window.location.origin;
+  }
+  return SITE_CONFIG.siteUrl;
+}
+
 export function formatPrice(amount: number, locale: "en" | "hi" = "en"): string {
   if (locale === "hi") return `₹${amount.toLocaleString("en-IN")}`;
   return `Rs ${amount.toLocaleString("en-IN")}`;
@@ -259,7 +267,7 @@ export function typeLabel(type: InviteType, locale: "en" | "hi" = "en"): string 
 export function fromPriceChip(type: InviteType, locale: "en" | "hi" = "en"): string {
   const n = formatPrice(getStartingPrice(type), locale);
   if (locale === "hi") {
-    return type === "website" ? `वेबसाइट ${n} से` : `वीडियो ${n} से`;
+    return type === "website" ? `वेब ${n}+` : `वीडियो ${n}+`;
   }
-  return type === "website" ? `Website from ${n}` : `Video from ${n}`;
+  return type === "website" ? `Web ${n}+` : `Video ${n}+`;
 }

@@ -150,9 +150,41 @@ function PricingInner() {
         </div>
       </ScrollReveal>
 
-      {/* Comparison */}
+      {/* Comparison — stacked cards on phones, table from md up */}
       <ScrollReveal>
-        <div className="mt-14 overflow-x-auto rounded-2xl border border-[var(--card-border)] bg-[var(--card)]">
+        <div className="mt-14 space-y-3 md:hidden">
+          <h3 className="font-heading text-lg font-semibold">{t("pricing.compareTitle")}</h3>
+          {(
+            [
+              [t("pricing.compareShare"), "✓", t("pricing.compareDownload")],
+              ["Experience", t("pricing.compareRsvp"), t("pricing.compareStory")],
+              [t("pricing.compareBest"), t("pricing.compareBestWeb"), t("pricing.compareBestVideo")],
+              [
+                t("pricing.compareFrom"),
+                formatPrice(getStartingPrice("website"), locale),
+                formatPrice(getStartingPrice("video"), locale),
+              ],
+            ] as const
+          ).map(([label, web, video]) => (
+            <div
+              key={label}
+              className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{label}</p>
+              <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                <div className="min-w-0">
+                  <p className="text-[11px] text-[var(--muted)]">{t("pricing.websiteTab")}</p>
+                  <p className="mt-0.5 font-medium break-words">{web}</p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-[var(--muted)]">{t("pricing.videoTab")}</p>
+                  <p className="mt-0.5 font-medium break-words">{video}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-14 hidden overflow-x-auto rounded-2xl border border-[var(--card-border)] bg-[var(--card)] md:block">
           <h3 className="font-heading border-b border-[var(--card-border)] px-6 py-4 text-lg font-semibold">
             {t("pricing.compareTitle")}
           </h3>
@@ -205,10 +237,10 @@ function PricingInner() {
             {Object.values(PRICING.addOns).map((addon) => (
               <li
                 key={addon.id}
-                className="flex items-center justify-between rounded-xl border border-[var(--card-border)] px-4 py-3 text-sm"
+                className="flex items-center justify-between gap-3 rounded-xl border border-[var(--card-border)] px-4 py-3 text-sm"
               >
-                <span>{locale === "hi" ? addon.nameHi : addon.name}</span>
-                <span className="font-semibold text-maroon dark:text-gold">
+                <span className="min-w-0">{locale === "hi" ? addon.nameHi : addon.name}</span>
+                <span className="shrink-0 font-semibold text-maroon dark:text-gold">
                   +{formatPrice(addon.price, locale)}
                 </span>
               </li>

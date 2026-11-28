@@ -39,7 +39,7 @@ export default function ProgressiveDesignGrid({
   return (
     <div className="w-full min-w-0">
       <div
-        className={`grid w-full grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 ${className}`}
+        className={`grid w-full grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 ${className}`}
       >
         {shown.map((d, i) => (
           <DesignCard

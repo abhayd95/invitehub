@@ -43,7 +43,7 @@ export default function HomePage() {
   return (
     <>
       {/* Full-viewport hero — trust strip starts below the fold */}
-      <section className="relative flex min-h-[100svh] flex-col justify-center">
+      <section className="relative flex min-h-[100svh] flex-col justify-start md:justify-center">
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
           <div className="absolute inset-0 bg-gradient-to-br from-maroon-deep via-burgundy to-purple-deep" />
           {!reduce && (
@@ -63,23 +63,23 @@ export default function HomePage() {
           <div className="absolute inset-0 opacity-[0.07] grain-overlay" />
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 pb-16 pt-24 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:pb-20 lg:pt-20">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-4 pb-28 pt-[calc(5.5rem+env(safe-area-inset-top))] sm:gap-8 sm:px-6 sm:pt-24 md:pb-20 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:pb-20 lg:pt-20">
           <div>
-            <p className="font-script mb-2 text-4xl text-gold md:text-5xl" style={{ animation: "fadeIn 0.8s ease-out" }}>
+            <p className="font-script mb-2 text-3xl text-gold sm:text-4xl md:text-5xl" style={{ animation: "fadeIn 0.8s ease-out" }}>
               InviteHub
             </p>
-            <h1 className="font-heading max-w-xl text-4xl leading-[1.1] tracking-tight text-gold-light sm:text-5xl md:text-6xl">
+            <h1 className="font-heading max-w-xl text-[2rem] leading-[1.12] tracking-tight text-gold-light text-balance sm:text-5xl md:text-6xl">
               {t("hero.title")}
             </h1>
-            <p className="mt-5 max-w-xl text-base text-gold-light/80 md:text-lg">{t("hero.subtitle")}</p>
+            <p className="mt-4 max-w-xl text-sm text-gold-light/80 sm:mt-5 sm:text-base md:text-lg">{t("hero.subtitle")}</p>
             <p className="mt-2 text-sm font-medium text-gold/90">{dualStartingLabel(locale)}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/designs" className="btn-gold rounded-full px-7 py-3.5 text-sm md:text-base">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+              <Link href="/designs" className="btn-gold rounded-full px-7 py-3.5 text-center text-sm sm:w-auto md:text-base">
                 {t("hero.browse")}
               </Link>
               <Link
                 href="/request-invite"
-                className="rounded-full border-2 border-gold/60 px-7 py-3.5 text-sm font-semibold text-gold-light transition-colors hover:bg-gold/10 md:text-base"
+                className="rounded-full border-2 border-gold/60 px-7 py-3.5 text-center text-sm font-semibold text-gold-light transition-colors hover:bg-gold/10 sm:w-auto md:text-base"
               >
                 {t("hero.request")}
               </Link>
@@ -92,7 +92,7 @@ export default function HomePage() {
 
         <a
           href="#trust"
-          className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-gold-light/70 transition-colors hover:text-gold"
+          className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-gold-light/70 transition-colors hover:text-gold md:flex"
           aria-label="Scroll down"
         >
           <span className="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
@@ -120,7 +120,7 @@ export default function HomePage() {
       </section>
 
       {/* Categories */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+      <section id="categories" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
         <ScrollReveal>
           <SectionHeading title={t("sections.categories")} subtitle={t("sections.categoriesSub")} />
         </ScrollReveal>
@@ -275,13 +275,13 @@ export default function HomePage() {
       {/* Final CTA */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-24 lg:px-8">
         <ScrollReveal>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-maroon-deep via-burgundy to-purple-deep px-8 py-14 text-center md:px-16 md:py-20">
-            <h2 className="relative font-heading text-3xl text-gold-light md:text-4xl">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-maroon-deep via-burgundy to-purple-deep px-5 py-12 text-center sm:px-8 sm:py-14 md:px-16 md:py-20">
+            <h2 className="relative font-heading text-2xl text-balance text-gold-light sm:text-3xl md:text-4xl">
               {t("sections.finalCta")}
             </h2>
             <p className="relative mx-auto mt-3 max-w-lg text-gold-light/75">{t("sections.finalCtaSub")}</p>
             <p className="relative mt-2 text-sm text-gold/90">{dualStartingLabel(locale)}</p>
-            <Link href="/request-invite" className="btn-gold relative mt-8 inline-flex rounded-full px-8 py-3.5 text-sm md:text-base">
+            <Link href="/request-invite" className="btn-gold relative mt-8 inline-flex w-full justify-center rounded-full px-8 py-3.5 text-sm sm:w-auto md:text-base">
               {t("nav.requestInvite")}
             </Link>
           </div>

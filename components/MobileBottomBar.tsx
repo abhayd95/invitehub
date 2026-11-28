@@ -14,7 +14,7 @@ export default function MobileBottomBar() {
   const items = [
     { href: "/", label: t("mobile.home"), icon: HomeIcon, match: (p: string) => p === "/" },
     {
-      href: "/designs",
+      href: "/#categories",
       label: t("mobile.categories"),
       icon: GridIcon,
       match: (p: string) => p.startsWith("/category") || p.startsWith("/designs"),
@@ -31,8 +31,17 @@ export default function MobileBottomBar() {
   return (
     <>
       {searchOpen && (
-        <div className="fixed inset-0 z-[60] bg-black/50 md:hidden" role="dialog" aria-modal aria-label={t("mobile.search")}>
-          <div className="absolute bottom-20 left-4 right-4 surface-card rounded-2xl p-4 shadow-2xl">
+        <div
+          className="fixed inset-0 z-[60] bg-black/50 md:hidden"
+          role="dialog"
+          aria-modal
+          aria-label={t("mobile.search")}
+          onClick={() => setSearchOpen(false)}
+        >
+          <div
+            className="absolute bottom-20 left-4 right-4 surface-card rounded-2xl p-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex justify-between items-center mb-3">
               <p className="font-heading font-semibold">{t("mobile.search")}</p>
               <button
@@ -50,7 +59,7 @@ export default function MobileBottomBar() {
       )}
 
       <nav
-        className="fixed bottom-0 inset-x-0 z-50 md:hidden glass-nav border-t border-[var(--card-border)] pb-[env(safe-area-inset-bottom)]"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--card-border)] pb-[env(safe-area-inset-bottom)] glass-nav md:hidden"
         aria-label="Mobile quick navigation"
       >
         <ul className="grid grid-cols-4 h-16">
@@ -63,7 +72,7 @@ export default function MobileBottomBar() {
                   <button
                     type="button"
                     onClick={() => setSearchOpen(true)}
-                    className={`w-full h-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${
+                    className={`flex h-full w-full flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-medium leading-tight ${
                       searchOpen ? "text-maroon dark:text-gold" : "text-[var(--muted)]"
                     }`}
                     aria-label={item.label}
@@ -78,7 +87,7 @@ export default function MobileBottomBar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`w-full h-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${
+                  className={`flex h-full w-full flex-col items-center justify-center gap-0.5 px-1 text-center text-[10px] font-medium leading-tight ${
                     active ? "text-maroon dark:text-gold" : "text-[var(--muted)]"
                   }`}
                   aria-current={active ? "page" : undefined}

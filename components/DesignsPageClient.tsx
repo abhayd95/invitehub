@@ -135,10 +135,10 @@ function DesignsContent() {
           value={searchDraft}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={t("nav.searchPlaceholder")}
-          className="min-w-0 w-full flex-1 rounded-full border border-[var(--card-border)] bg-[var(--background)] px-4 py-2.5 text-sm outline-none focus:border-gold focus:ring-1 focus:ring-gold sm:min-w-[180px]"
+          className="w-full min-w-0 flex-1 rounded-full border border-[var(--card-border)] bg-[var(--background)] px-4 py-2.5 text-base outline-none focus:border-gold focus:ring-1 focus:ring-gold sm:min-w-[180px] sm:text-sm"
         />
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="shrink-0 text-xs text-[var(--muted)] sm:text-sm">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <p className="col-span-2 text-xs text-[var(--muted)] sm:col-span-1 sm:text-sm">
             {filtered.length} {t("designs.results")}
           </p>
           <select
@@ -147,7 +147,7 @@ function DesignsContent() {
               updateFilters({ ...filters, sort: e.target.value as "newest" | "popular" })
             }
             aria-label={t("designs.sort")}
-            className="min-w-0 flex-1 rounded-full border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-gold sm:flex-none"
+            className="min-w-0 rounded-full border border-[var(--card-border)] bg-[var(--background)] px-3 py-2.5 text-base outline-none focus:border-gold sm:w-auto sm:flex-none sm:py-2 sm:text-sm"
           >
             <option value="popular">{t("designs.popular")}</option>
             <option value="newest">{t("designs.newest")}</option>
@@ -155,11 +155,13 @@ function DesignsContent() {
           <button
             type="button"
             onClick={() => setFiltersOpen(true)}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-maroon/30 bg-maroon/5 px-4 py-2 text-sm font-semibold text-maroon sm:flex-none lg:hidden dark:border-gold/40 dark:bg-gold/10 dark:text-gold"
+            className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full border border-maroon/30 bg-maroon/5 px-3 py-2.5 text-sm font-semibold text-maroon sm:flex-none sm:px-4 sm:py-2 lg:hidden dark:border-gold/40 dark:bg-gold/10 dark:text-gold"
           >
-            <SlidersHorizontal className="h-4 w-4" aria-hidden />
-            {t("designs.filters")}
-            {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+            <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden />
+            <span className="truncate">
+              {t("designs.filters")}
+              {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+            </span>
           </button>
         </div>
       </div>
@@ -208,14 +210,14 @@ function DesignsContent() {
         </aside>
 
         {filtersOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal>
+          <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal>
             <button
               type="button"
               className="absolute inset-0 bg-black/50"
               aria-label="Close filters"
               onClick={() => setFiltersOpen(false)}
             />
-            <div className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl bg-[var(--background)] p-4 pb-8 shadow-2xl">
+            <div className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl bg-[var(--background)] p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl">
               <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--muted)]/40" aria-hidden />
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-heading font-semibold">{t("designs.filters")}</h2>

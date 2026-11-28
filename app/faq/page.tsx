@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/components/ComingSoon";
+import { SITE_CONFIG } from "@/lib/config";
+import FaqPageClient from "@/components/FaqPageClient";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Frequently asked questions about InviteHub.",
+  description: `Frequently asked questions about ${SITE_CONFIG.name} digital invitations, pricing, and delivery.`,
 };
 
 export default function FaqPage() {
-  return <ComingSoon title="FAQ" />;
+  return <FaqPageClient />;
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Poppins, Great_Vibes, Noto_Serif_Devanagari } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/config";
 import { Providers } from "@/components/Providers";
@@ -31,6 +31,13 @@ const notoDeva = Noto_Serif_Devanagari({
   weight: ["400", "600", "700"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#4a0e2a",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),

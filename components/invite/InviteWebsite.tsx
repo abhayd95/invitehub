@@ -218,7 +218,7 @@ export default function InviteWebsite({
             <p className="text-center text-xs opacity-70">{data.timeLabel}</p>
 
             {countdown.status === "live" ? (
-              <div className="mt-6 grid grid-cols-4 gap-2 text-center">
+              <div className="mt-6 grid grid-cols-4 gap-1.5 text-center sm:gap-2">
                 {(
                   [
                     [countdown.days, hi ? "दिन" : "Days"],
@@ -232,7 +232,7 @@ export default function InviteWebsite({
                     className="rounded-xl border px-2 py-3"
                     style={{ borderColor: `${accent}55`, background: `${accent}14` }}
                   >
-                    <p className="font-heading text-2xl font-bold tabular-nums" style={{ color: accent }}>
+                    <p className="font-heading text-lg font-bold tabular-nums sm:text-2xl" style={{ color: accent }}>
                       {String(n).padStart(2, "0")}
                     </p>
                     <p className="text-[10px] opacity-70">{label}</p>
@@ -385,7 +385,7 @@ export default function InviteWebsite({
       </motion.div>
 
       {!thumbnail && opened && (
-        <MusicButton src={musicSrc} enabled={opened && !thumbnail} />
+        <MusicButton src={musicSrc} enabled={opened && !thumbnail} lifted={bottomPad} />
       )}
     </div>
   );
@@ -455,13 +455,13 @@ function NameReveal({
         }
         if (reduce) {
           return (
-            <span key={`w-${wi}`} className="inline-block whitespace-nowrap">
+            <span key={`w-${wi}`} className="inline-block max-w-full" style={{ overflowWrap: "anywhere" }}>
               {word}
             </span>
           );
         }
         return (
-          <span key={`w-${wi}`} className="inline-block whitespace-nowrap">
+          <span key={`w-${wi}`} className="inline-block max-w-full" style={{ overflowWrap: "anywhere" }}>
             {word.split("").map((ch, i) => (
               <motion.span
                 key={`${wi}-${i}`}
