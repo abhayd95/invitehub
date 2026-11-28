@@ -6,7 +6,7 @@ import { LogoIcon } from "@/components/Logo";
 import { fireworks } from "@/lib/effects";
 import { markSplashDone, wasSplashSeen } from "@/lib/splash";
 
-const MAX_MS = 2200;
+const MAX_MS = 4000;
 
 /**
  * Premium splash once per session — skippable, fireworks on finish.
@@ -130,7 +130,7 @@ export default function SplashLoader() {
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
               initial={{ x: "-100%" }}
               animate={{ x: "120%" }}
-              transition={{ delay: 0.7, duration: 0.9 }}
+              transition={{ delay: 0.7, duration: 1.1, repeat: 2, repeatDelay: 0.45 }}
               aria-hidden
             />
           </motion.p>
@@ -138,13 +138,14 @@ export default function SplashLoader() {
             Digital Invitations
           </p>
 
-          <div className="mt-10 h-1 w-52 overflow-hidden rounded-full bg-white/15">
+          <div className="mt-10 h-1.5 w-56 overflow-hidden rounded-full bg-white/15">
             <motion.div
               className="h-full rounded-full bg-gradient-to-r from-gold-light via-gold to-amber-600"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className="mt-4 text-[10px] text-gold-light/40">Tap to skip</p>
+          <p className="mt-3 text-xs tabular-nums text-gold-light/55">{progress}%</p>
+          <p className="mt-2 text-[10px] text-gold-light/40">Tap to skip</p>
         </motion.div>
       )}
     </AnimatePresence>

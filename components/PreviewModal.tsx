@@ -27,7 +27,9 @@ import VideoInvitePreview from "@/components/VideoInvitePreview";
 const InviteWebsite = dynamic(() => import("@/components/invite/InviteWebsite"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full items-center justify-center text-sm text-white/60">Loading invite…</div>
+    <div className="flex h-full items-center justify-center bg-[#faf7f2] text-sm text-zinc-500">
+      Loading invite…
+    </div>
   ),
 });
 
@@ -51,7 +53,6 @@ export default function PreviewModal() {
   }, [design, locale]);
 
   const [editor, setEditor] = useState<InviteEditorData | null>(null);
-  // Prefer editable state; fall back to seed so Preview never stays blank.
   const activeEditor = editor ?? seedEditor;
 
   useEffect(() => {
@@ -110,6 +111,7 @@ export default function PreviewModal() {
   }).toString();
   const orderMsg = customizedOrderMessage(locale, design, activeEditor, inviteType);
   const shareMsg = shareInviteMessage(locale, design, activeEditor, inviteType);
+  const immersive = view === "phone";
 
   function patch(partial: Partial<InviteEditorData>) {
     setEditor((prev) => {
@@ -118,18 +120,11 @@ export default function PreviewModal() {
     });
   }
 
-  const frameClass =
-    view === "phone"
-      ? "h-full max-h-full w-full max-w-[380px]"
-      : view === "tablet"
-        ? "h-full max-h-full w-full max-w-[480px]"
-        : "h-full max-h-full w-full max-w-[920px]";
-
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[100] bg-black/95"
+          className="fixed inset-0 z-[100] bg-black"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -142,9 +137,9 @@ export default function PreviewModal() {
             aria-labelledby={titleId}
             tabIndex={-1}
             className="relative flex h-[100dvh] w-full max-w-[100vw] flex-col outline-none"
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onTouchStart={(e) => {
               if (menuOpen) return;
               const target = e.target as Element | null;
@@ -164,72 +159,100 @@ export default function PreviewModal() {
               else goNext();
             }}
           >
-            {/* Minimal top chrome */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5">
-              <div className="pointer-events-none min-w-0 max-w-[55%] rounded-2xl bg-black/45 px-3 py-2 text-white backdrop-blur-md">
-                <h2 id={titleId} className="truncate font-heading text-sm font-semibold sm:text-base">
+            {/* Top chrome — title + compact menu + close */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-start justify-between gap-2 px-3 pt-[max(0.65rem,env(safe-area-inset-top))] sm:px-4">
+              <div className="pointer-events-none min-w-0 max-w-[48%] rounded-full bg-black/40 px-3 py-1.5 text-white backdrop-blur-md sm:max-w-[55%]">
+                <h2 id={titleId} className="truncate font-heading text-xs font-semibold sm:text-sm">
                   {title}
                 </h2>
-                <p className="truncate text-[11px] text-gold/90">{startingPriceLabel(locale, inviteType)}</p>
+                <p className="truncate text-[10px] text-gold/90 sm:text-[11px]">
+                  {startingPriceLabel(locale, inviteType)}
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={closePreview}
-                className="pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black/55 text-white shadow-lg backdrop-blur-md hover:bg-black/75"
-                aria-label="Close"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <div className="pointer-events-auto flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(true)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white shadow-lg backdrop-blur-md transition hover:bg-black/70"
+                  aria-label={t("designs.menu")}
+                  aria-expanded={menuOpen}
+                  aria-controls={menuId}
+                >
+                  <Menu className="h-4 w-4" strokeWidth={2.25} />
+                </button>
+                <button
+                  type="button"
+                  onClick={closePreview}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white shadow-lg backdrop-blur-md transition hover:bg-black/70"
+                  aria-label="Close"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
-            {/* Website only */}
-            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-2 pb-4 pt-[calc(4.5rem+env(safe-area-inset-top))] sm:px-4">
+            {/* Full-screen invite (phone) or framed (tablet/desktop) */}
+            <div
+              className={`relative flex min-h-0 flex-1 overflow-hidden ${
+                immersive
+                  ? "items-stretch justify-stretch p-0"
+                  : "items-center justify-center px-3 pb-4 pt-[calc(4.25rem+env(safe-area-inset-top))] sm:px-6"
+              }`}
+            >
               <button
                 type="button"
                 onClick={goPrev}
                 disabled={!hasPrev}
-                className="absolute left-1 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-maroon shadow-lg transition hover:scale-105 disabled:opacity-25 sm:left-4 sm:h-11 sm:w-11"
+                className={`absolute top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-md transition hover:bg-black/55 disabled:opacity-20 ${
+                  immersive ? "left-2" : "left-1 sm:left-3 sm:h-10 sm:w-10"
+                }`}
                 aria-label="Previous"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={goNext}
                 disabled={!hasNext}
-                className="absolute right-1 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-maroon shadow-lg transition hover:scale-105 disabled:opacity-25 sm:right-4 sm:h-11 sm:w-11"
+                className={`absolute top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-md transition hover:bg-black/55 disabled:opacity-20 ${
+                  immersive ? "right-2" : "right-1 sm:right-3 sm:h-10 sm:w-10"
+                }`}
                 aria-label="Next"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-4 w-4" />
               </button>
 
-              <div data-preview-scroll className={frameClass}>
-                <DeviceFrame view={view} className="h-full w-full">
-                  {inviteType === "video" ? (
-                    <VideoInvitePreview design={design} data={activeEditor} />
-                  ) : (
-                    <InviteWebsite design={design} data={activeEditor} className="h-full" />
-                  )}
-                </DeviceFrame>
+              <div
+                data-preview-scroll
+                className={
+                  immersive
+                    ? "h-full w-full"
+                    : view === "tablet"
+                      ? "h-full max-h-full w-full max-w-[480px]"
+                      : "h-full max-h-full w-full max-w-[920px]"
+                }
+              >
+                {immersive ? (
+                  <div className="h-full w-full overflow-hidden bg-white">
+                    {inviteType === "video" ? (
+                      <VideoInvitePreview design={design} data={activeEditor} />
+                    ) : (
+                      <InviteWebsite design={design} data={activeEditor} fullscreen className="h-full" />
+                    )}
+                  </div>
+                ) : (
+                  <DeviceFrame view={view} className="h-full w-full">
+                    {inviteType === "video" ? (
+                      <VideoInvitePreview design={design} data={activeEditor} />
+                    ) : (
+                      <InviteWebsite design={design} data={activeEditor} className="h-full" />
+                    )}
+                  </DeviceFrame>
+                )}
               </div>
             </div>
 
-            {/* Floating navigation button */}
-            {!menuOpen && (
-              <button
-                type="button"
-                onClick={() => setMenuOpen(true)}
-                className="absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/25 bg-gold px-5 py-3.5 text-sm font-semibold text-maroon-deep shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition hover:scale-[1.03] active:scale-[0.98]"
-                aria-label={t("designs.menu")}
-                aria-expanded={false}
-                aria-controls={menuId}
-              >
-                <Menu className="h-5 w-5" strokeWidth={2.25} />
-                {t("designs.menu")}
-              </button>
-            )}
-
-            {/* Controls sheet */}
+            {/* Compact bottom sheet */}
             <AnimatePresence>
               {menuOpen && (
                 <>
@@ -238,7 +261,7 @@ export default function PreviewModal() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="absolute inset-0 z-40 bg-black/55"
+                    className="absolute inset-0 z-40 bg-black/50"
                     aria-label="Close menu"
                     onClick={() => setMenuOpen(false)}
                   />
@@ -249,127 +272,109 @@ export default function PreviewModal() {
                     initial={{ y: "100%" }}
                     animate={{ y: 0 }}
                     exit={{ y: "100%" }}
-                    transition={{ type: "spring", damping: 28, stiffness: 320 }}
-                    className="absolute inset-x-0 bottom-0 z-50 max-h-[min(82dvh,720px)] overflow-y-auto rounded-t-3xl border-t border-white/10 bg-zinc-950 text-white shadow-2xl"
+                    transition={{ type: "spring", damping: 32, stiffness: 360 }}
+                    className="absolute inset-x-0 bottom-0 z-50 max-h-[min(58dvh,520px)] overflow-y-auto rounded-t-2xl border-t border-white/10 bg-zinc-950/98 text-white shadow-2xl backdrop-blur-xl"
                   >
-                    <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-zinc-950/95 px-4 py-3 backdrop-blur">
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-white/45">Menu</p>
-                        <p className="truncate text-sm font-medium">{title}</p>
+                    <div className="sticky top-0 z-10 border-b border-white/10 bg-zinc-950/95 px-4 pb-3 pt-2 backdrop-blur">
+                      <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-white/25" aria-hidden />
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium">{title}</p>
+                          <p className="text-[11px] text-white/45">{startingPriceLabel(locale, inviteType)}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 hover:bg-white/15"
+                          aria-label="Close menu"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setMenuOpen(false)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/15"
-                        aria-label="Close menu"
-                      >
-                        <X className="h-5 w-5" />
-                      </button>
                     </div>
 
-                    <div className="space-y-5 px-4 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-                      <section>
-                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-white/45">
-                          Invite type
-                        </p>
-                        <div className="flex rounded-full border border-white/15 bg-white/5 p-1">
-                          {(["website", "video"] as const).map((key) => (
-                            <button
-                              key={key}
-                              type="button"
-                              onClick={() => setInviteType(key)}
-                              className={`flex-1 rounded-full px-3 py-2.5 text-sm font-semibold transition ${
-                                inviteType === key
-                                  ? "bg-gold text-maroon-deep"
-                                  : "text-white/70 hover:text-white"
-                              }`}
-                              aria-pressed={inviteType === key}
-                            >
-                              {key === "website" ? t("pricing.websiteTab") : t("pricing.videoTab")}
-                            </button>
-                          ))}
-                        </div>
-                      </section>
+                    <div className="space-y-4 px-4 py-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                      <div className="flex rounded-full border border-white/12 bg-white/5 p-0.5">
+                        {(["website", "video"] as const).map((key) => (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => setInviteType(key)}
+                            className={`flex-1 rounded-full px-3 py-2 text-xs font-semibold transition sm:text-sm ${
+                              inviteType === key
+                                ? "bg-gold text-maroon-deep"
+                                : "text-white/65 hover:text-white"
+                            }`}
+                            aria-pressed={inviteType === key}
+                          >
+                            {key === "website" ? t("pricing.websiteTab") : t("pricing.videoTab")}
+                          </button>
+                        ))}
+                      </div>
 
-                      <section>
-                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-white/45">
-                          Device
-                        </p>
-                        <div className="flex gap-2">
-                          <DeviceBtn active={view === "phone"} onClick={() => setView("phone")} label="Phone">
-                            <Smartphone className="h-4 w-4" />
-                            <span className="text-xs">Phone</span>
-                          </DeviceBtn>
-                          <DeviceBtn active={view === "tablet"} onClick={() => setView("tablet")} label="Tablet">
-                            <Tablet className="h-4 w-4" />
-                            <span className="text-xs">Tablet</span>
-                          </DeviceBtn>
-                          <DeviceBtn active={view === "desktop"} onClick={() => setView("desktop")} label="Desktop">
-                            <Monitor className="h-4 w-4" />
-                            <span className="text-xs">Desktop</span>
-                          </DeviceBtn>
-                        </div>
-                      </section>
+                      <div className="hidden gap-2 sm:flex">
+                        <DeviceBtn active={view === "phone"} onClick={() => setView("phone")} label="Phone">
+                          <Smartphone className="h-4 w-4" />
+                        </DeviceBtn>
+                        <DeviceBtn active={view === "tablet"} onClick={() => setView("tablet")} label="Tablet">
+                          <Tablet className="h-4 w-4" />
+                        </DeviceBtn>
+                        <DeviceBtn active={view === "desktop"} onClick={() => setView("desktop")} label="Desktop">
+                          <Monitor className="h-4 w-4" />
+                        </DeviceBtn>
+                      </div>
 
-                      <section>
-                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-white/45">
-                          Actions
-                        </p>
-                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                          <Link
-                            href={`/request-invite?design=${design.id}&type=${inviteType}`}
-                            className="btn-maroon rounded-full px-4 py-3 text-center text-sm"
-                            onClick={closePreview}
-                          >
-                            {t("designs.useDesign")}
-                          </Link>
-                          <Link
-                            href={`/request-invite?design=${design.id}&type=${inviteType}`}
-                            className="btn-gold rounded-full px-4 py-3 text-center text-sm"
-                            onClick={closePreview}
-                          >
-                            {t("designs.requestDesign")}
-                          </Link>
-                          <Link
-                            href={`/design/${design.id}`}
-                            className="rounded-full border border-white/20 px-4 py-3 text-center text-sm font-semibold hover:border-gold"
-                            onClick={closePreview}
-                          >
-                            {t("designs.viewDetails")}
-                          </Link>
-                          <Link
-                            href={`/preview/${design.id}?${qs}`}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/20 px-4 py-3 text-sm font-semibold hover:border-gold"
-                            onClick={closePreview}
-                          >
-                            <Maximize2 className="h-3.5 w-3.5" />
-                            Open full screen
-                          </Link>
+                      <div className="grid grid-cols-2 gap-2">
+                        <Link
+                          href={`/request-invite?design=${design.id}&type=${inviteType}`}
+                          className="btn-maroon col-span-2 rounded-full px-4 py-2.5 text-center text-sm"
+                          onClick={closePreview}
+                        >
+                          {t("designs.requestDesign")}
+                        </Link>
+                        <Link
+                          href={`/design/${design.id}`}
+                          className="rounded-full border border-white/18 px-3 py-2.5 text-center text-xs font-semibold hover:border-gold sm:text-sm"
+                          onClick={closePreview}
+                        >
+                          {t("designs.viewDetails")}
+                        </Link>
+                        <Link
+                          href={`/preview/${design.id}?${qs}`}
+                          className="inline-flex items-center justify-center gap-1 rounded-full border border-white/18 px-3 py-2.5 text-xs font-semibold hover:border-gold sm:text-sm"
+                          onClick={closePreview}
+                        >
+                          <Maximize2 className="h-3.5 w-3.5" />
+                          Full page
+                        </Link>
+                        <div className="col-span-2">
                           <WhatsAppButton
                             message={orderMsg}
                             toBusiness
                             allowEdit
                             label={t("common.orderOnWhatsApp")}
                             ariaLabel={t("common.orderOnWhatsApp")}
-                            className="w-full justify-center py-3"
+                            className="w-full justify-center py-2.5"
                             onOpen={(el) => burstOnElement(el)}
                           />
+                        </div>
+                        <div className="col-span-2">
                           <WhatsAppButton
                             message={shareMsg}
                             toBusiness={false}
                             variant="outline"
                             label={t("common.shareOnWhatsApp")}
                             ariaLabel={t("common.shareOnWhatsApp")}
-                            className="w-full justify-center border-white/30 py-3 text-white hover:bg-white/10"
+                            className="w-full justify-center border-white/25 py-2.5 text-white hover:bg-white/10"
                           />
                         </div>
-                      </section>
+                      </div>
 
-                      <section>
-                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-white/45">
+                      <details className="rounded-xl border border-white/10 bg-white/[0.04] open:pb-1">
+                        <summary className="cursor-pointer list-none px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-white/50 marker:content-none [&::-webkit-details-marker]:hidden">
                           Live editor
-                        </p>
-                        <div className="space-y-3 rounded-2xl border border-white/10 bg-white/5 p-3">
+                        </summary>
+                        <div className="space-y-2.5 px-3 pb-3">
                           <Field label="Names / title" value={activeEditor.names} onChange={(v) => patch({ names: v })} />
                           <Field label="Date" value={activeEditor.dateLabel} onChange={(v) => patch({ dateLabel: v })} />
                           <Field label="Time" value={activeEditor.timeLabel} onChange={(v) => patch({ timeLabel: v })} />
@@ -377,9 +382,9 @@ export default function PreviewModal() {
                           <Field label="Address" value={activeEditor.address} onChange={(v) => patch({ address: v })} />
                           <Field label="Host" value={activeEditor.host} onChange={(v) => patch({ host: v })} />
                           <Field label="Message" value={activeEditor.message} onChange={(v) => patch({ message: v })} />
-                          <p className="pt-1 text-xs text-gold/90">{dualStartingLabel(locale)}</p>
+                          <p className="pt-1 text-[11px] text-gold/90">{dualStartingLabel(locale)}</p>
                         </div>
-                      </section>
+                      </details>
                     </div>
                   </motion.div>
                 </>
@@ -446,7 +451,7 @@ function DeviceBtn({
       onClick={onClick}
       aria-label={label}
       aria-pressed={active}
-      className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 transition-colors ${
+      className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 transition-colors ${
         active
           ? "border-gold bg-gold text-maroon-deep"
           : "border-white/15 bg-white/5 text-white/80 hover:bg-white/10"
@@ -472,7 +477,7 @@ function Field({
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-base text-white outline-none focus:border-gold sm:text-sm"
+        className="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-base text-white outline-none focus:border-gold sm:text-sm"
       />
     </label>
   );

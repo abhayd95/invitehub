@@ -32,10 +32,10 @@ export function whenSplashReady(): Promise<void> {
       resolve();
     };
     window.addEventListener(SPLASH_DONE_EVENT, onDone);
-    // Safety: never block forever
+    // Safety: slightly longer than SplashLoader (4s) so hero waits for exit
     window.setTimeout(() => {
       window.removeEventListener(SPLASH_DONE_EVENT, onDone);
       resolve();
-    }, 4000);
+    }, 5500);
   });
 }
