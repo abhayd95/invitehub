@@ -399,7 +399,7 @@ export const DESIGNS: Design[] = [
     },
     previewLines: {
       greeting: "आप सादर आमंत्रित हैं",
-      names: "Aarav & Meera",
+      names: "Abhay & Shreya",
       detail: "Wedding Ceremony"
     }
   },
@@ -1388,7 +1388,7 @@ export const DESIGNS: Design[] = [
     },
     previewLines: {
       greeting: "She Said Yes!",
-      names: "Aarav & Meera",
+      names: "Abhay & Shreya",
       detail: "Celebrate with us"
     }
   },

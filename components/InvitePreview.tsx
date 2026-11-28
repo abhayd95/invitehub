@@ -78,6 +78,8 @@ export default function InvitePreview({
       ? "font-deva"
       : "font-heading";
 
+  const namesClass = namesDev ? "font-deva" : "font-script";
+
   return (
     <div
       className={`relative flex flex-col items-center justify-center overflow-hidden rounded-2xl text-center ${heights[size]} ${padding[size]} ${borderClasses[theme.borderStyle]} ${className}`}
@@ -85,15 +87,28 @@ export default function InvitePreview({
         background: gradient,
         color: theme.textColor,
         borderColor: theme.borderColor,
-        boxShadow: `inset 0 0 0 1px ${theme.borderColor}33, 0 10px 40px rgba(0,0,0,0.12)`,
+        boxShadow: `inset 0 0 0 1px ${theme.borderColor}55, inset 0 0 0 4px ${theme.borderColor}18, 0 12px 36px rgba(0,0,0,0.14)`,
       }}
       role="img"
       aria-label={`${design.title} invitation preview`}
     >
-      {/* Top accent ribbon — stops light cards looking empty */}
+      {/* Foil frame */}
+      <div
+        className="pointer-events-none absolute inset-[5px] rounded-[0.9rem] border opacity-70"
+        style={{ borderColor: `${theme.accentColor}66` }}
+        aria-hidden
+      />
       <div
         className="absolute inset-x-0 top-0 h-1.5"
         style={{ background: `linear-gradient(90deg, transparent, ${theme.accentColor}, transparent)` }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          background:
+            "linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 28%, transparent 72%, rgba(255,255,255,0.12) 100%)",
+        }}
         aria-hidden
       />
 
@@ -135,6 +150,7 @@ export default function InvitePreview({
             color: theme.accentColor,
             background: dense || lightBg ? `${theme.accentColor}18` : undefined,
             padding: dense || lightBg ? "0.45rem" : undefined,
+            boxShadow: dense || lightBg ? `0 0 0 1px ${theme.accentColor}33` : undefined,
           }}
         >
           <PreviewIcon name={icon} className={iconSize[size]} />
@@ -153,10 +169,18 @@ export default function InvitePreview({
         >
           {lines.greeting}
         </p>
-        <div className="my-1 h-px w-12" style={{ background: theme.accentColor, opacity: 0.7 }} aria-hidden />
+        <div
+          className="my-1 flex h-px w-14 items-center justify-center"
+          style={{ background: `linear-gradient(90deg, transparent, ${theme.accentColor}, transparent)` }}
+          aria-hidden
+        />
         <p
-          className={`${namesDev ? "font-deva" : "font-heading"} font-semibold text-balance ${
-            size === "lg" ? "text-xl md:text-2xl" : dense ? "text-sm" : "text-sm md:text-base"
+          className={`${namesClass} leading-tight text-balance ${
+            size === "lg"
+              ? "text-2xl md:text-3xl"
+              : dense
+                ? "text-[1.05rem]"
+                : "text-base md:text-lg"
           }`}
           style={{ color: theme.textColor }}
         >

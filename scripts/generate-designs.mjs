@@ -45,7 +45,7 @@ const cats = {
   },
   wedding: {
     samples: [
-      ["आप सादर आमंत्रित हैं", "Aarav & Meera", "Wedding Ceremony"],
+      ["आप सादर आमंत्रित हैं", "Abhay & Shreya", "Wedding Ceremony"],
       ["You Are Cordially Invited", "Rohan & Priya", "Save the Date"],
       ["Join Us", "Aditya & Ananya", "Wedding Celebration"],
       ["A Royal Union", "Kabir & Ishita", "Palace Reception"],
@@ -90,7 +90,7 @@ const cats = {
   },
   engagement: {
     samples: [
-      ["She Said Yes!", "Aarav & Meera", "Celebrate with us"],
+      ["She Said Yes!", "Abhay & Shreya", "Celebrate with us"],
       ["A Promise Made", "Engagement Party", "Cocktails & Cheers"],
       ["Ring Ceremony", "Two Souls Unite", "Garden Gathering"],
       ["सगाई समारोह", "Rohan & Priya", "Blessings requested"],

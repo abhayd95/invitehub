@@ -53,8 +53,8 @@ export const INVITE_TEMPLATES: Record<string, InviteTemplate> = {
     titleHi: "साथ हमेशा",
     subtitle: "Request the honour of your presence",
     subtitleHi: "आपकी उपस्थिति का सादर अनुरोध",
-    names: "Aarav & Meera",
-    namesHi: "आरव और मीरा",
+    names: "Abhay & Shreya",
+    namesHi: "अभि और श्रेया",
     host: "The Sharma & Kapoor Families",
     hostHi: "शर्मा और कपूर परिवार",
     dateISO: "2026-02-14T19:00:00+05:30",
@@ -72,9 +72,9 @@ export const INVITE_TEMPLATES: Record<string, InviteTemplate> = {
     aboutTitle: "Our Story",
     aboutTitleHi: "हमारी कहानी",
     about:
-      "From a chance meeting over chai to a lifetime of promises — Aarav and Meera invite you to celebrate their wedding, filled with colour, music, and love.",
+      "From a chance meeting over chai to a lifetime of promises — Abhay and Shreya invite you to celebrate their wedding, filled with colour, music, and love.",
     aboutHi:
-      "चाय की एक मुलाकात से लेकर जीवन भर के वादों तक — आरव और मीरा आपको अपने रंगीन, संगीतमय विवाह उत्सव में आमंत्रित करते हैं।",
+      "चाय की एक मुलाकात से लेकर जीवन भर के वादों तक — अभि और श्रेया आपको अपने रंगीन, संगीतमय विवाह उत्सव में आमंत्रित करते हैं।",
     coverHint: "Tap to open",
     coverHintHi: "खोलने के लिए टैप करें",
     schedule: [

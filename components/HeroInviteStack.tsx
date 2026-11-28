@@ -196,8 +196,8 @@ export default function HeroInviteStack() {
   return (
     <div
       ref={wrapRef}
-      className="relative mx-auto aspect-[5/4] w-full max-w-[220px] min-[380px]:max-w-[260px] sm:max-w-md lg:max-w-lg"
-      style={{ perspective: 1200 }}
+      className="relative mx-auto aspect-[5/4] w-full max-w-[240px] min-[380px]:max-w-[280px] sm:max-w-md lg:max-w-xl"
+      style={{ perspective: 1400 }}
     >
       {phase !== "idle" && phase !== "waiting" && !dealt.every(Boolean) && (
         <div
@@ -221,8 +221,8 @@ export default function HeroInviteStack() {
             style={{
               left: isDealt ? fan.left : "50%",
               top: isDealt ? fan.y : "50%",
-              width: "30%",
-              maxWidth: 152,
+              width: "34%",
+              maxWidth: 168,
               zIndex: fan.z,
               transform: isDealt
                 ? `translate3d(-50%, 0, 0) rotate(${fan.rot}deg)`
@@ -264,21 +264,23 @@ export default function HeroInviteStack() {
               }}
             >
               <div
-                className="relative aspect-[3/4] w-full"
+                className="relative aspect-[3/4] w-full rounded-2xl p-[3px]"
                 style={{
                   transformStyle: "preserve-3d",
                   transform: isFlipped
-                    ? "rotateY(180deg) translateY(-10px) scale(1.05)"
+                    ? "rotateY(180deg) translateY(-10px) scale(1.06)"
                     : "rotateY(0deg)",
                   transition: `transform ${FLIP_MS}ms cubic-bezier(0.4, 0.2, 0.2, 1)`,
                   willChange: animating ? "transform" : undefined,
+                  background:
+                    "linear-gradient(145deg, #f5e6c8 0%, #d4af37 40%, #8a6a1f 70%, #f5e6c8 100%)",
                   boxShadow: isFlipped
-                    ? "0 18px 40px rgba(0,0,0,0.28)"
-                    : "0 10px 24px rgba(0,0,0,0.2)",
+                    ? "0 22px 48px rgba(0,0,0,0.35), 0 0 0 1px rgba(212,175,55,0.35)"
+                    : "0 14px 32px rgba(0,0,0,0.28), 0 0 24px rgba(212,175,55,0.18)",
                 }}
               >
                 <div
-                  className="absolute inset-0 overflow-hidden rounded-xl"
+                  className="absolute inset-[3px] overflow-hidden rounded-[0.9rem]"
                   style={{
                     backfaceVisibility: "hidden",
                     WebkitBackfaceVisibility: "hidden",
@@ -287,7 +289,7 @@ export default function HeroInviteStack() {
                   <CardBack className="h-full w-full" />
                 </div>
                 <div
-                  className="absolute inset-0 overflow-hidden rounded-xl ring-1 ring-gold/40"
+                  className="absolute inset-[3px] overflow-hidden rounded-[0.9rem]"
                   style={{
                     backfaceVisibility: "hidden",
                     WebkitBackfaceVisibility: "hidden",
@@ -297,6 +299,7 @@ export default function HeroInviteStack() {
                   <InvitePreview
                     design={design}
                     size="sm"
+                    dense
                     className="!h-full !w-full !rounded-none"
                   />
                 </div>
@@ -312,14 +315,26 @@ export default function HeroInviteStack() {
 function CardBack({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-gold/70 bg-gradient-to-br from-maroon via-burgundy to-purple-deep ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden rounded-[0.9rem] bg-gradient-to-br from-maroon-deep via-burgundy to-purple-deep ${className}`}
     >
       <div
-        className="absolute inset-1 rounded-lg border border-gold/30 opacity-80"
+        className="absolute inset-2 rounded-lg border border-gold/40"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-3 rounded-md opacity-90"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 20% 30%, rgba(212,175,55,0.35) 1px, transparent 2px), radial-gradient(circle at 80% 70%, rgba(245,230,200,0.25) 1px, transparent 2px)",
-          backgroundSize: "14px 14px",
+            "radial-gradient(circle at 20% 30%, rgba(212,175,55,0.4) 1px, transparent 2px), radial-gradient(circle at 80% 70%, rgba(245,230,200,0.28) 1px, transparent 2px)",
+          backgroundSize: "12px 12px",
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-50"
+        style={{
+          background:
+            "linear-gradient(135deg, rgba(245,230,200,0.35) 0%, transparent 40%, transparent 60%, rgba(212,175,55,0.2) 100%)",
         }}
         aria-hidden
       />
