@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+/* Class-based dark mode for ThemeToggle */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-cream: #fbf7f0;
+  --color-cream-dark: #f0e8d8;
+  --color-maroon: #7b1e3a;
+  --color-maroon-deep: #4a0e2a;
+  --color-burgundy: #5c1530;
+  --color-gold: #d4af37;
+  --color-gold-light: #f5e6c8;
+  --color-purple-deep: #2e1065;
+  --color-surface: #ffffff;
+  --color-surface-dark: #1a1218;
+  --color-ink: #2a1a22;
+  --color-ink-muted: #6b5a62;
+  --color-ink-dark: #f5e6c8;
+  --color-ink-muted-dark: #c4b5a0;
+
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-poppins);
+  --font-script: var(--font-great-vibes);
+}
+
+:root {
+  --background: #fbf7f0;
+  --foreground: #2a1a22;
+  --muted: #6b5a62;
+  --card: #ffffff;
+  --card-border: rgba(123, 30, 58, 0.12);
+  --accent: #7b1e3a;
+  --accent-gold: #d4af37;
+  --nav-bg: rgba(251, 247, 240, 0.8);
+  --shadow: 0 8px 30px rgba(74, 14, 42, 0.08);
+}
+
+.dark {
+  --background: #120c10;
+  --foreground: #f5e6c8;
+  --muted: #c4b5a0;
+  --card: #1a1218;
+  --card-border: rgba(212, 175, 55, 0.15);
+  --accent: #e8b4c4;
+  --accent-gold: #d4af37;
+  --nav-bg: rgba(18, 12, 16, 0.85);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+.font-heading {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-deva {
+  font-family: var(--font-deva), "Noto Serif Devanagari", Georgia, serif;
+}
+
+/* Glass navbar */
+.glass-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--card-border);
+}
+
+/* Soft card surface */
+.surface-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Invite preview patterns */
+.pattern-dots {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 12px 12px;
+  opacity: 0.08;
+}
+
+.pattern-stars {
+  background-image: radial-gradient(currentColor 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  opacity: 0.1;
+}
+
+.pattern-floral {
+  background-image:
+    radial-gradient(circle at 20% 30%, currentColor 1px, transparent 2px),
+    radial-gradient(circle at 80% 70%, currentColor 1px, transparent 2px);
+  background-size: 24px 24px;
+  opacity: 0.08;
+}
+
+.pattern-geometric {
+  background-image:
+    linear-gradient(45deg, currentColor 1px, transparent 1px),
+    linear-gradient(-45deg, currentColor 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.06;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-gold);
+  border-radius: 4px;
+}
+
+/* Slider hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Decorative gold shimmer for CTAs */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #d4af37 0%, #f5e6c8 50%, #d4af37 100%);
+  background-size: 200% 200%;
+  color: #4a0e2a;
+  font-weight: 600;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-gold:hover {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+}
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+.btn-gold:hover::after {
+  transform: translateX(120%);
+}
+.btn-gold:active,
+.btn-maroon:active {
+  transform: scale(0.97);
+}
+
+.btn-maroon {
+  background: linear-gradient(135deg, #7b1e3a, #4a0e2a);
+  color: #f5e6c8;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.btn-maroon:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(123, 30, 58, 0.35);
+  opacity: 0.95;
+}
+
+.dark .btn-maroon {
+  background: linear-gradient(135deg, #a83d5c, #7b1e3a);
+}
+
+/* Atmosphere background */
+.page-atmosphere {
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(123, 30, 58, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(212, 175, 55, 0.1), transparent),
+    var(--background);
+}
+
+.dark .page-atmosphere {
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(123, 30, 58, 0.2), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(212, 175, 55, 0.08), transparent),
+    var(--background);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 50s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}
+
+/* Subtle film grain */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+.ornament-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+  margin-top: 0;
+}
+
+/* Progressive card entrance */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-card-in {
+  animation: card-in 0.45s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-in {
+    animation: none;
+  }
+}
+
+/* Hero playing-card idle float (phase offset via animation-delay) */
+@keyframes hero-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes hero-float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+  }
+}
+
+/* Invite music equalizer bars */
+@keyframes invite-eq {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 12px;
+  }
+}
+.invite-eq-bar {
+  width: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  height: 4px;
+}
+.invite-eq-bar.is-playing {
+  animation: invite-eq 0.45s ease-in-out infinite alternate;
+}
+
+/* Prevent accidental horizontal scroll */
+html,
+body {
+  overflow-x: hidden;
+}
