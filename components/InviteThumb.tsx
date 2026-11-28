@@ -21,10 +21,14 @@ export default function InviteThumb({
   eager = false,
 }: InviteThumbProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(eager);
+  // Always start false so SSR + first client paint match (avoids hydration mismatch).
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (eager) return;
+    if (eager) {
+      setVisible(true);
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
@@ -40,7 +44,7 @@ export default function InviteThumb({
     return () => io.disconnect();
   }, [eager, design.id]);
 
-  const show = eager || visible;
+  const show = visible;
 
   return (
     <div
